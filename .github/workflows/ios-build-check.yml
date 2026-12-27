@@ -1,0 +1,36 @@
+name: iOS build check
+on:
+  push:
+    branches: [ios-build-check]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        packages: [swiftpm, cocoapods]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Flutter
+        run: |
+          git clone -q --depth 1 -b 3.47.6 https://github.com/flutter/flutter.git "$HOME/flutter"
+          echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+      - name: Setup
+        run: |
+          xcodebuild -version; pod --version
+          if [ "${{ matrix.packages }}" = cocoapods ]; then flutter config --no-enable-swift-package-manager; else flutter config --enable-swift-package-manager; fi
+          flutter precache --ios
+          flutter pub get
+      - name: Pod install
+        run: cd ios && pod install
+      - name: Build
+        run: flutter build ios --release --no-codesign
+      - name: Inspect app
+        run: |
+          A=build/ios/iphoneos/Runner.app
+          plutil -p $A/Info.plist | grep -E "CFBundleIdentifier|CFBundleDisplayName|CFBundleShortVersion|CFBundleVersion|MinimumOS|DTSDKName"
+          ls $A $A/Frameworks
+          git status --short
