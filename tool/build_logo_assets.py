@@ -28,8 +28,6 @@ from collections import deque
 import numpy as np
 from PIL import Image, ImageDraw
 
-import utils.transport
-import utils.session
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "assets", "logo.png")
 
