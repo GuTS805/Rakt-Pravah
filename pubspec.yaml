@@ -51,7 +51,9 @@ dependencies:
   shared_preferences: ^2.5.5
   image_picker: ^1.2.3
   image: ^4.10.1
-  firebase_messaging: ^16.7.0
+  # Every firebase_* plugin must use the same iOS SDK (12.18.0 here), or the
+  # iOS build fails to resolve. Upgrade them together.
+  firebase_messaging: 16.6.0
   package_info_plus: ^10.2.2
 
 dev_dependencies:
