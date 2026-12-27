@@ -211,7 +211,8 @@ void main() {
         );
         expect(backend.donorProfile.isOn, isTrue);
 
-        final now = DateTime(2026, 9, 22);
+        // Must stay recent: the cooldown is measured against today.
+        final now = DateTime.now();
         await backend.recordDonation(now);
 
         expect(backend.donorProfile.availability, DonorAvailability.off);
